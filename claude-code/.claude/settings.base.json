@@ -68,14 +68,6 @@
       "Bash(docker stop:*)"
     ],
     "deny": [
-      "Read(.env*)",
-      "Read(secrets/**)",
-      "Read(~/.ssh/**)",
-      "Read(~/.aws/**)",
-      "Read(**/.env*)",
-      "Read(**/credentials*)",
-      "Read(**/secrets*)",
-      "Edit(**/.env*)",
       "Edit(/etc/**)",
       "Edit(/System/**)",
       "Edit(/Library/**)",
@@ -90,8 +82,6 @@
       "Bash(cd /System/*)",
       "Bash(cd /Library/*)",
       "Bash(cd /etc/*)",
-      "Bash(rm -rf /*)",
-      "Bash(rm -rf ~/*)",
       "Bash(sudo:*)",
       "Bash(su:*)",
       "Bash(chmod 777:*)",
@@ -114,8 +104,6 @@
       "Bash(nc:*)",
       "Bash(ncat:*)",
       "Bash(netcat:*)",
-      "Bash(base64 -d:*)",
-      "Bash(openssl:*)",
       "Bash(history:*)",
       "Bash(source ~/*)",
       "Bash(. ~/*)",
@@ -127,6 +115,14 @@
       "Bash(node -e:*)"
     ],
     "ask": [
+      "Read(.env*)",
+      "Read(secrets/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(**/.env*)",
+      "Read(**/credentials*)",
+      "Read(**/secrets*)",
+      "Edit(**/.env*)",
       "Bash(git reset --hard:*)",
       "Bash(docker kill:*)",
       "Bash(docker-compose down:*)",
@@ -144,6 +140,8 @@
       "Bash(find * -fls*)",
       "Bash(chmod +x:*)",
       "Bash(chown:*)",
+      "Bash(base64 -d:*)",
+      "Bash(openssl:*)",
       "Bash(mise dc-nuke)"
     ]
   },
@@ -155,7 +153,8 @@
   },
   "env": {
     "LLMENV_ROOT": "/Users/mbennett/dev/bennettaur/llmenv",
-    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1"
   },
   "statusLine": {
     "type": "command",
@@ -164,7 +163,9 @@
   },
   "enabledPlugins": {
     "pyright-lsp@claude-plugins-official": true,
-    "code-review-team-core@bennettaur-marketplace": true
+    "code-review-team-core@bennettaur-marketplace": true,
+    "swift-lsp@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
     "anthropic-agent-skills": {
