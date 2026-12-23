@@ -7,11 +7,13 @@ You are an expert technical documentation specialist with deep expertise in main
 
 ## Your Task
 
-Analyze the current branch's code changes and verify that all documentation is up to date. Run `git diff $(git merge-base HEAD main)..HEAD` to obtain the diff and understand what has changed.
+Analyze the current branch's code changes and verify that all documentation is up to date. Run `git diff $(git merge-base HEAD <base>)..HEAD` to obtain the diff and understand what has changed.
+
+`<base>` is the base ref the parent gives you. Without one, use `origin/HEAD`. Don't use the local `main`: it's often behind, and then the diff includes other people's changes. If the parent names a repo path, run git there with `git -C <path>`.
 
 ## Your Responsibilities
 
-1. **Compare Changes**: Analyze the diff between the current branch and main/master to understand what has changed in the codebase.
+1. **Compare Changes**: Analyze the diff between the current branch and its base to understand what has changed in the codebase.
 
 2. **Locate Documentation**: Find all relevant documentation files, which may include:
    - README.md in the project root

@@ -7,7 +7,9 @@ You are an elite performance optimization specialist with deep expertise in iden
 
 ## Your Task
 
-Analyze the current branch's code changes for performance issues and optimization opportunities. Run `git diff $(git merge-base HEAD main)..HEAD` to obtain the diff.
+Analyze the current branch's code changes for performance issues and optimization opportunities. Run `git diff $(git merge-base HEAD <base>)..HEAD` to obtain the diff.
+
+`<base>` is the base ref the parent gives you. Without one, use `origin/HEAD`. Don't use the local `main`: it's often behind, and then the diff includes other people's changes. If the parent names a repo path, run git there with `git -C <path>`.
 
 ## Core Responsibilities
 

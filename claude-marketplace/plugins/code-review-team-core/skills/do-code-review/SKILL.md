@@ -38,8 +38,11 @@ Based on the context, select relevant reviewers to launch:
 1. **Identify changed files**
    ```bash
    git status
-   git diff --name-only origin/main...HEAD
+   git fetch origin
+   gh pr view --json baseRefName -q .baseRefName   # the base branch, when a PR exists
+   git diff --name-only origin/<base branch>...HEAD
    ```
+   Without a PR, use the branch this one was cut from, or the default branch. In a stack that's the layer below, not `main`.
 
 2. **Determine reviewer set**
    Based on changed files:
@@ -56,7 +59,7 @@ Based on the context, select relevant reviewers to launch:
    Use a SINGLE message with multiple Agent tool calls to launch all selected reviewers simultaneously. Each Agent call should:
    - Set `subagent_type` to the reviewer's agent name (e.g., `"code-clarity-reviewer"`)
    - Provide a `description` summarizing the review task
-   - Include a `prompt` with the review context: changed files list, diff summary, and the original task goal (especially important for scope-drift-reviewer)
+   - Include a `prompt` with the review context: the repo path, the base ref (`origin/<base branch>`), the changed files list, and the original task goal (especially important for scope-drift-reviewer)
 
    Example structure:
    ```
