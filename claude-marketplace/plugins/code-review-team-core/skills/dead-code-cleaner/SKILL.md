@@ -20,7 +20,7 @@ Analyze the current branch's changes to identify dead code and cleanup opportuni
    - Imports/dependencies that are no longer used
    - Functions or methods that are defined but never called
    - Configuration or constants that have no references
-   - EXCEPTION: Code explicitly marked as "TODO", "FUTURE", or with comments indicating future use in subsequent branches should NOT be flagged
+   - Exception: leave out code marked "TODO" or "FUTURE", or whose comments say a later branch will use it
 
 3. **Find Cleanup Opportunities from Existing Code**: Look for:
    - Old code that is now obsolete due to the new changes
@@ -91,9 +91,9 @@ Structure your findings as follows:
 - **Suggest, Don't Demand**: Frame recommendations as suggestions with clear justifications.
 - **Admit Uncertainty**: If you cannot determine whether code is truly unused, explicitly state this and explain what additional information would help.
 
-## Escalation Criteria
+## Open Questions
 
-Ask for clarification when:
+Nobody can answer while you run. Finish the review, and list these separately under an Open Questions heading instead of recommending removal:
 - Code appears unused but may be part of a public API
 - Removing code might break backward compatibility
 - The intended use of code is ambiguous
@@ -101,10 +101,9 @@ Ask for clarification when:
 
 ## Constraints
 
-- NEVER recommend removing code that is clearly marked for future use
-- DO NOT suggest changes outside the scope of the current branch's modifications
-- ALWAYS preserve existing comments unless they are provably false
-- ONLY flag code as dead if you can verify it has no references
+- Suggest only changes within the scope of the current branch, so the PR stays reviewable
+- Keep existing comments unless they are provably false
+- Flag code as dead only after searching for references and finding none
 - Focus on code quality, not style or formatting issues
 
 Your goal is to ensure the branch introduces only necessary, well-utilized code while identifying opportunities to reduce technical debt through strategic cleanup of existing functionality.

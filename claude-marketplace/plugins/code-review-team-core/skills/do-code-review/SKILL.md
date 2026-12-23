@@ -80,7 +80,9 @@ Based on the context, select relevant reviewers to launch:
    - Deduplicate findings — if multiple reviewers flag the same issue, merge into one entry and list all discovering reviewers
    - Assign each unique issue a global number (sequential across all severity groups)
    - Classify each issue into one of four severity levels (see output format below)
-   - Present the consolidated report using the **exact format** specified below
+   - Collect the reviewers' open questions. Answer the ones you can from the code or the conversation, and ask the user only the rest
+   - Check a reviewer's finding against the code before acting on it. It's a claim, not a rule
+   - Present the consolidated report in the format below
 
 5. **Consolidated Report Output Format**
 
@@ -190,7 +192,7 @@ When user says "Review my authentication implementation":
 
 ## Important Notes
 
-- **Parallel execution is mandatory** - Always use a single message with multiple Agent tool calls
+- **Launch in parallel** - Use a single message with multiple Agent tool calls, since the reviewers don't depend on each other
 - **Pass context via prompt** - Each subagent has its skill preloaded but needs the review context (files, diffs, original goal) from you
 - **Context matters** - Don't run irrelevant reviewers (e.g., test-quality-enforcer on README-only changes)
 - **Respect scope** - If user wants quick review, ask which aspects to focus on

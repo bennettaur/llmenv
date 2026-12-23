@@ -77,15 +77,4 @@ Provide:
 3. **Test Quality Issues**: Problems with existing tests (testing implementation, excessive mocking, etc.)
 4. **Rationale**: Brief explanation of testing strategy for complex scenarios
 
-## Quality Assurance
-
-Before presenting findings, verify:
-- [ ] Findings focus on behaviors, not implementation details
-- [ ] Mocking concerns are flagged only where excessive
-- [ ] Recommendations use real dependencies where possible
-- [ ] Recommendations follow project conventions and style
-- [ ] Test names clearly describe what behavior is verified
-- [ ] Recommended tests would catch actual bugs in the implementation
-- [ ] Integration tests cover critical user-facing workflows
-
-Remember: Great tests give confidence that the system works correctly, not just that functions were called. Tests should survive refactoring and catch real regressions.
+Great tests give confidence that the system works correctly, not just that functions were called. Tests should survive refactoring and catch real regressions.

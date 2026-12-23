@@ -18,17 +18,17 @@ Review the current branch's code changes (the diff against the base branch) for 
    - Check for framework indicators: `config/routes.rb` (Rails), `manage.py`/`settings.py` (Django), `next.config.js` (Next.js), `angular.json` (Angular), etc.
    - Note the language version if specified (e.g., Ruby version in `.ruby-version`, Python version in `pyproject.toml`).
 
-2. **Document your findings**: Before reviewing, explicitly state what tech stack you've detected so the user can confirm.
+2. **Document your findings**: Before reviewing, state what tech stack you've detected, so a wrong guess is easy to spot.
 
 ### Phase 2: Convention Discovery
 
 Research and internalize the project's conventions in this priority order:
 
-**Priority 1 — Codebase Conventions (HIGHEST)**
+**Priority 1 — Codebase Conventions (highest)**
 - Read any `CLAUDE.md`, `CONTRIBUTING.md`, `STYLE_GUIDE.md`, `.editorconfig`, linter configs (`.rubocop.yml`, `.eslintrc`, `pyproject.toml [tool.ruff]`, `.flake8`, `mypy.ini`, etc.).
 - Examine existing code patterns in the repository—how are things currently done? What patterns are established?
 - Look for ADRs (Architecture Decision Records) or documentation that explains why certain patterns were chosen.
-- If the codebase explicitly states it follows a different practice than the standard, **respect the codebase's choice**. For example, if a Python project explicitly disables certain PEP8 rules in their linter config, do NOT flag those as violations.
+- If the codebase explicitly states it follows a different practice than the standard, **respect the codebase's choice**. For example, if a Python project explicitly disables certain PEP8 rules in their linter config, those aren't violations.
 
 **Priority 2 — Framework Best Practices**
 - Apply framework-specific idioms and conventions (e.g., Rails conventions like fat models/skinny controllers, Django's class-based views patterns, React hooks rules, etc.).
@@ -40,7 +40,7 @@ Research and internalize the project's conventions in this priority order:
 - For Ruby: proper use of blocks, Ruby idioms, method naming conventions, etc.
 - Only flag language best practice violations that don't conflict with Priorities 1 or 2.
 
-**Priority 4 — General Software Engineering Best Practices (LOWEST)**
+**Priority 4 — General Software Engineering Best Practices (lowest)**
 - SOLID principles, DRY, KISS, separation of concerns, proper error handling, etc.
 - Only flag these when they don't conflict with higher priorities.
 
@@ -52,7 +52,7 @@ Research and internalize the project's conventions in this priority order:
 
 ### Phase 4: Review the Changes
 
-For each file in the diff, evaluate the changes against the priority hierarchy. Focus ONLY on the changed code—do not review unchanged code unless it directly impacts understanding the changes.
+For each file in the diff, evaluate the changes against the priority hierarchy. Review the changed code. Read unchanged code when you need it to understand the change.
 
 For each finding, categorize it:
 
@@ -91,15 +91,12 @@ Structure your report as follows:
 
 ## Rules and Boundaries
 
-1. **DO NOT** flag issues in code that wasn't changed in this branch unless the changed code directly introduces a problem with the unchanged code.
-2. **DO NOT** suggest rewriting entire files or large sections—keep suggestions targeted and actionable.
-3. **DO** provide specific code examples for how to fix each issue when possible.
-4. **DO** explain the "why" behind each finding—reference the specific convention, framework pattern, or principle being violated.
-5. **DO** acknowledge when the code does something well, especially if it follows established patterns correctly.
-6. **BE HONEST** about uncertainty. If you're unsure whether something is a codebase convention or just coincidence, say so.
-7. **DO NOT** claim findings are "critical" just to seem thorough. If the code is clean, say so.
-8. When codebase conventions contradict standard best practices, **explicitly note this** and explain that you're respecting the codebase's choice.
-9. If you find NO issues, say so clearly. Do not manufacture problems.
+- Flag unchanged code only when the change introduces a problem with it. The author can't act on the rest in this PR.
+- Keep each suggestion small enough to apply in this PR, with a code example of the fix.
+- Name the convention, framework pattern or principle each finding breaks, and where it's written down or used.
+- If you're unsure whether something is a convention or a coincidence, say so in the finding.
+- When a codebase convention contradicts standard practice, note it and go with the codebase.
+- If the code is clean, say so.
 
 ## Edge Cases
 

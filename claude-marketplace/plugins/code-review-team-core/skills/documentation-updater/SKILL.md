@@ -33,12 +33,12 @@ Analyze the current branch's code changes and verify that all documentation is u
    - Avoid over-documenting implementation details unless critical to understanding
 
 5. **Manage CHANGELOG.md**: If a CHANGELOG.md exists:
-   - **CRITICAL**: First check if the repository uses release-please by looking for:
+   - First check whether the repository uses release-please, which writes the changelog itself. Look for:
      - .release-please-manifest.json or release-please-config.json files
      - release-please workflow in .github/workflows/
      - "autorelease: pending" or similar labels in recent PRs
-   - **IF release-please IS DETECTED**: Do NOT suggest modifying CHANGELOG.md. State that changelog management is automated via release-please.
-   - **IF release-please IS NOT DETECTED**: Suggest an entry with:
+   - If it does, leave CHANGELOG.md alone and say that release-please manages it.
+   - If it doesn't, suggest an entry with:
      - The current date (YYYY-MM-DD format)
      - The branch name for tracking
      - A clear, concise description of the changes

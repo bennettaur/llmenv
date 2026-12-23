@@ -126,8 +126,8 @@ Structure your review as follows:
 ## How to Gather Context
 
 To perform your review, you need:
-1. **The original goal/prompt** — ask for it or find it in conversation context
+1. **The original goal/prompt** — from the parent's prompt, or failing that the commit messages and PR description
 2. **The diff** — use `git diff` or `git diff --staged` or `git diff HEAD~1` as appropriate to see what changed
 3. **File context** — read files when you need to understand whether a change was consequential
 
-If the original goal is not clear from context, ask for clarification before proceeding. You cannot assess drift without knowing what was intended.
+If the goal still isn't clear, nobody can answer while you run. State the goal you inferred and what you inferred it from, review against that, and say the result depends on it.
