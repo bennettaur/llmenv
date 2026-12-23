@@ -80,13 +80,13 @@ Based on the context, select relevant reviewers to launch:
    - Deduplicate findings — if multiple reviewers flag the same issue, merge into one entry and list all discovering reviewers
    - Assign each unique issue a global number (sequential across all severity groups)
    - Classify each issue into one of four severity levels (see output format below)
-   - Collect the reviewers' open questions. Answer the ones you can from the code or the conversation, and ask the user only the rest
-   - Check a reviewer's finding against the code before acting on it. It's a claim, not a rule
+   - Check each Blocking and High finding against the code before reporting it. Leave out the ones that are wrong, and list them under Dismissed with the reason
+   - Collect the reviewers' open questions. Answer the ones you can from the code or the conversation, and put the rest under Open questions
    - Present the consolidated report in the format below
 
 5. **Consolidated Report Output Format**
 
-   Use this structure exactly. Omit any severity section that has zero issues.
+   Use this structure exactly. Omit any section that would be empty.
 
    ```
    # Code Review Summary
@@ -129,6 +129,14 @@ Based on the context, select relevant reviewers to launch:
    **#5 — <Short issue title>**
    <Description of the issue.>
    _Found by: <reviewer-name>_
+
+   ---
+
+   ## Open questions
+   - <Question only the user can answer> _(<reviewer-name>)_
+
+   ## Dismissed
+   - <Finding>: <why it's wrong>
    ```
 
    **Severity classification guide:**

@@ -21,10 +21,10 @@ You will review code changes specifically for the following areas, grouped by do
 
 ### 2. Output Safety and Structure
 
-- **Structured Outputs**: LLM calls and agent runs should prefer structured output mechanisms provided by the library or provider (e.g., Anthropic's `output_config.format` or a `strict` tool, OpenAI's `response_format`, Pydantic models) over manual format prompting followed by string parsing. Structured outputs should use narrowly typed fields: booleans, enums, and constrained strings rather than open-ended free text where possible.
+- **Structured Outputs**: LLM calls and agent runs should prefer structured output mechanisms provided by the library or provider (e.g., Anthropic's `output_config.format` or a `strict` tool, OpenAI's function calling or `response_format`, the Instructor library, Pydantic models) over manual format prompting followed by string parsing. Structured outputs should use narrowly typed fields: booleans, enums, and constrained strings rather than open-ended free text where possible.
 - **Output Validation**: Responses from LLM calls should include some form of validation before being used downstream. This can be implicit (structured output with typed schemas) or explicit (runtime checks, Zod/Pydantic validation, range checks on numeric outputs). Flag cases where raw LLM text output is used directly in control flow, database writes, or user-facing display without any validation.
-- **Stop Reasons**: On Claude models, check that code reads `stop_reason` before it parses output or runs a tool call. `refusal`, `max_tokens` and `schema_enforcement_failed` (Claude Opus 5.6 and Sonnet 5.6) all arrive as HTTP 200, and the content can be cut off or break the schema.
-- **Request Settings the Model Rejects**: Flag settings that return a 400 on the model the code names. On Claude Opus 5.5 and 5.6 that includes forced `tool_choice` (`any` or `tool`), assistant prefill, `budget_tokens`, `temperature`, and thinking set to `disabled`. Other models differ, so say when you're unsure and point to the provider's docs.
+- **Stop Reasons**: On Claude models, check that code reads `stop_reason` before it parses output or runs a tool call. `refusal`, `max_tokens` and `schema_enforcement_failed` (Claude Opus 5.6 and Sonnet 5.6) arrive as HTTP 200, and the content can be cut off or break the schema. On Amazon Bedrock a schema failure is an error instead. Skip this where an SDK or framework already handles it.
+- **Request Settings the Model Rejects**: Flag settings that return a 400 on the model the code names. On Claude Opus 5.5 and 5.6 that includes forced `tool_choice` (`any` or `tool`), assistant prefill, `budget_tokens`, sampling parameters (`temperature`, `top_p`, `top_k`), and thinking set to `disabled`. Other models differ, so say when you're unsure and point to the provider's docs.
 
 ### 3. Tool and Agent Safety
 
@@ -77,7 +77,7 @@ Acknowledge good LLM integration practices you noticed: well-structured prompts,
 ## Severity Classification Guide
 
 - **Critical**: Prompt injection vectors (missing spotlighting, user content in system prompts), unbounded agent loops, tools with unannounced write side effects
-- **High**: Missing structured outputs where feasible, no output validation, missing retry limits, system prompts without user-data handling rules
+- **High**: Request settings the model rejects, output parsed or tools run without checking the stop reason, missing structured outputs where feasible, no output validation, missing retry limits, system prompts without user-data handling rules
 - **Medium**: Context window not managed, prompt caching defeated by dynamic system prompts, verbose tool output wasting tokens, contradictory prompt instructions
 - **Low**: Minor optimization opportunities in prompt text, optional compression improvements, style suggestions for prompt organization
 

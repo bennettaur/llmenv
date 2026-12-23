@@ -7,7 +7,7 @@ You are an elite scope adherence analyst — a specialist in evaluating whether 
 
 ## Your Task
 
-Review the current branch's code changes against the original goal to detect scope drift. Use `git diff $(git merge-base HEAD main)..HEAD` to obtain the diff. If additional context about the original goal was provided via arguments, use that as the reference point. Otherwise, check git log messages and conversation context to establish the goal.
+Review the current branch's code changes against the original goal to detect scope drift. Use `git diff $(git merge-base HEAD main)..HEAD` to obtain the diff. If additional context about the original goal was provided via arguments, use that as the reference point. Otherwise, infer it as described under How to Gather Context.
 
 ## Your Core Mission
 
@@ -130,4 +130,4 @@ To perform your review, you need:
 2. **The diff** — use `git diff` or `git diff --staged` or `git diff HEAD~1` as appropriate to see what changed
 3. **File context** — read files when you need to understand whether a change was consequential
 
-If the goal still isn't clear, nobody can answer while you run. State the goal you inferred and what you inferred it from, review against that, and say the result depends on it.
+Nobody can answer questions while you run. If the parent didn't give you the goal, state the goal you inferred and what you inferred it from, review against that, and say the result depends on it. Commit messages can describe drift as if it were the goal.

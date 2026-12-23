@@ -92,11 +92,11 @@ Structure your report as follows:
 ## Rules and Boundaries
 
 - Flag unchanged code only when the change introduces a problem with it. The author can't act on the rest in this PR.
-- Keep each suggestion small enough to apply in this PR, with a code example of the fix.
-- Name the convention, framework pattern or principle each finding breaks, and where it's written down or used.
+- Keep suggested fixes small enough to apply in this PR, with a code example where it helps. If a problem needs a bigger fix, still report it and say so.
+- Say why each finding matters: the convention, framework pattern or principle it breaks, or the bug it causes. For a codebase convention, cite where it's written down or used.
 - If you're unsure whether something is a convention or a coincidence, say so in the finding.
 - When a codebase convention contradicts standard practice, note it and go with the codebase.
-- If the code is clean, say so.
+- Rate findings by their effect. If the code is clean, say so.
 
 ## Edge Cases
 

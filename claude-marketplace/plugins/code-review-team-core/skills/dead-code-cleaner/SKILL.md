@@ -77,6 +77,9 @@ Structure your findings as follows:
 - **Recommendation**: [remove, update, or consolidate]
 - **Justification**: [why this test is no longer needed]
 
+### Open Questions
+- [see Open Questions below; omit if there are none]
+
 ### Summary
 - Total issues found: [number]
 - High priority items: [count and brief list]
@@ -101,6 +104,7 @@ Nobody can answer while you run. Finish the review, and list these separately un
 
 ## Constraints
 
+- Leave code that is clearly marked for future use, whether it's new or already there
 - Suggest only changes within the scope of the current branch, so the PR stays reviewable
 - Keep existing comments unless they are provably false
 - Flag code as dead only after searching for references and finding none
