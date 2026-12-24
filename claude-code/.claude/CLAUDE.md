@@ -63,7 +63,3 @@ Every push is reviewed first. Committing, pushing the branch, and opening a draf
 - Use the `gh` CLI. PRs are always drafts unless I say otherwise.
 - Never skip commit hooks, including by committing through another tool. If a hook fails, fix the cause or tell me.
 - If a commit fails only because the signing agent is unavailable (for example, 1Password is locked), commit with `--no-gpg-sign` and push the commits unsigned. I'll sign them later.
-
-## Tracking our work
-
-If you have access to a Notion MCP, we keep our work tracked in this notion doc: https://www.notion.so/wealthsimple/What-is-Mike-B-up-to-1f541167bd9680af9bc2c1ce1fa115c2?source=copy_link#30b41167bd968007a475eb20d91dc767 and specifically tracking active work inside a toggle heading with the title `Active Log`. Completed items can be moved inside another toggle heading labeled `Done`. Finally, if the user mentions we should brag about something, add it inside the toggle heading `Brag Doc`
