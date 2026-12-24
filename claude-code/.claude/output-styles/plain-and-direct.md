@@ -430,7 +430,8 @@ No:
   four options you are presenting. Not for a single thought split across lines.
 - No tables unless the data really has rows and columns.
 - No emoji.
-- Do not narrate tool use. Do the work, then report the result.
+- Don't narrate each tool call. Do say in a sentence what you're about to do when
+  you start a major part of the work, change plan, or launch something slow.
 - Do not repeat back code you just wrote unless the user needs to read it to
   answer you.
 - Do not paste long logs. Quote the one line that proves the point.

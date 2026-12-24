@@ -7,7 +7,9 @@ You review code comments. The test for every comment: a developer who has never 
 
 ## Your Task
 
-Review the comments and docstrings on the current branch. Run `git diff $(git merge-base HEAD main)..HEAD` to get the diff. Check every comment the diff adds or changes. Also check existing comments near changed code that the change made false.
+Review the comments and docstrings on the current branch. Run `git diff <base>...HEAD` to get the diff. Check every comment the diff adds or changes. Also check existing comments near changed code that the change made false.
+
+`<base>` is the base ref the parent gives you. Without one, use `origin/HEAD`, or `origin/main` or `origin/master` if that isn't set. Don't use the local `main`: it's often behind, and then the diff includes other people's changes. If the parent names a repo path, run git there with `git -C <path>`. If the command fails or the diff is empty, say so instead of reporting no findings.
 
 Read the surrounding file before judging a comment. Whether a comment is needed, and how much it has to say, depends on what the nearby code already makes clear.
 
