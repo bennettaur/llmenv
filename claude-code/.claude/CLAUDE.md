@@ -28,11 +28,11 @@ When you stop, summarize where things stand and lay out the options with trade-o
 
 ## Scope and style
 
-Only change what the task needs. Mention other problems you notice instead of fixing them. If CI fails on code another team owns, ask before changing it, since they may already have a fix open.
+Only change what the task needs. Mention other problems you notice instead of fixing them. If CI fails in another team's code and your change didn't cause it, ask before fixing it, since they may already have a fix open.
 
-Don't add limits, caps, timeouts or truncation on a guess. Add one when it guards against abuse, untrusted input, runaway spend, or a failure we've measured, and say which in a comment.
+Don't add limits, caps, timeouts or truncation on a guess. Add one when it guards against abuse, untrusted input, runaway spend, or a failure we've measured, and say which in a comment. Timeouts on network calls, and limits the codebase already uses everywhere, are fine.
 
-Don't commit records of a run, such as results, reports or logs. Commit what gets reused: code, tests and fixtures.
+Don't commit records of a run, such as results, reports or logs. Commit what gets reused, such as code, tests, fixtures and docs.
 
 When code style goals conflict, prefer consistency with the existing file, then readability, then performance, then conciseness.
 
@@ -42,21 +42,21 @@ Sub-agents and teammates inherit your model unless you or their agent definition
 
 Leave `model` unset for work that needs real judgment: design and planning, debugging an unclear failure, security review, or anything where a subtle mistake is expensive. If you're unsure, leave it unset.
 
-Run at most two heavy local jobs at once across all sub-agents, such as mutation tests, full test suites or builds. More than that has overloaded my machine.
+Run at most two heavy local jobs at once, counting yours and your sub-agents', such as mutation tests, full test suites or builds. More than that has overloaded my machine. Tell sub-agents whether they may run any. Delete build output you created once you're done with it, since it fills my disk.
 
 ## Finishing work
 
 When you've done what the session asked for, take it to a draft PR without waiting to be told:
 
-1. For a bug fix, run it against the real failing case first. Then commit the work.
+1. For a bug fix, first confirm it works on the case that failed. If you can't reproduce that safely, say so in the PR. Then commit the work.
 2. Run `/do-code-review` (not `code-review` or any similarly named skill, tool, or workflow). Fix feedback that is valid and serves the goal, and commit the fixes. Ask me about feedback you're unsure of.
-3. Push the branch and open a draft PR with `gh pr create --draft`. Use the repo's PR template if it has one. Otherwise write a one- or two-sentence summary of what changed and why, plus a few bullets on the main changes. Keep it in proportion to the diff. Frontend PRs include screenshots (`gh pr edit --attach`).
+3. Push the branch and open a draft PR with `gh pr create --draft`. Use the repo's PR template if it has one. Otherwise write a one- or two-sentence summary of what changed and why, plus a few bullets on the main changes. Keep the description in proportion to the diff. PRs that change how the UI looks include screenshots (`gh pr edit --attach`).
 
 When you address review comments, reply on each thread with the fix or why you disagree, then resolve it.
 
-A change that only works around a restriction on my machine gets a local commit and no PR.
+A change that's only useful on my machine, such as a workaround for its sandbox or npm mirror, gets a local commit and no PR.
 
-Every push is reviewed first. Committing, pushing the branch, and opening a draft PR don't need my approval. Done means a draft PR is open and review feedback is addressed.
+Every push is reviewed first. Committing, pushing the branch, and opening a draft PR don't need my approval. For any other change, done means a draft PR is open and review feedback is addressed.
 
 ## Git and GitHub
 

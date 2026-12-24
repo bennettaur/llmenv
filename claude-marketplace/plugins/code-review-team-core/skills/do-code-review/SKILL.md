@@ -42,7 +42,7 @@ Based on the context, select relevant reviewers to launch:
    gh pr view --json baseRefName -q .baseRefName   # the base branch, when a PR exists
    git diff --name-only origin/<base branch>...HEAD
    ```
-   Without a PR, use the branch this one was cut from, or the default branch. In a stack that's the layer below, not `main`.
+   Without a PR, use the default branch, unless this branch is part of a stack. Then use the layer below it, which `gh stack view` or the conversation should show. If that layer isn't pushed, use its local branch name.
 
 2. **Determine reviewer set**
    Based on changed files:
@@ -64,18 +64,18 @@ Based on the context, select relevant reviewers to launch:
    Example structure:
    ```
    [Single message containing:]
-   - Agent(subagent_type="code-clarity-reviewer", description="Code clarity review", prompt="Review these changes: <files and context>")
-   - Agent(subagent_type="security-privacy-reviewer", description="Security review", prompt="Review these changes for security issues: <files and context>")
-   - Agent(subagent_type="scope-drift-reviewer", description="Scope drift review", prompt="Original goal: <goal>. Review these changes for drift: <files and context>")
-   - Agent(subagent_type="code-best-practices-reviewer", description="Best practices review", prompt="Review these changes: <files and context>") (if applicable)
-   - Agent(subagent_type="comment-quality-reviewer", description="Comment quality review", prompt="Review these changes: <files and context>") (if applicable)
-   - Agent(subagent_type="performance-optimizer", description="Performance review", prompt="Review these changes: <files and context>") (if applicable)
-   - Agent(subagent_type="test-quality-enforcer", description="Test quality review", prompt="Review these changes: <files and context>") (if applicable)
-   - Agent(subagent_type="documentation-updater", description="Documentation review", prompt="Review these changes: <files and context>") (if applicable)
-   - Agent(subagent_type="dead-code-cleaner", description="Dead code review", prompt="Review these changes: <files and context>") (if applicable)
-   - Agent(subagent_type="llm-usage-security-reviewer", description="LLM security review", prompt="Review these changes: <files and context>") (if applicable)
-   - Agent(subagent_type="external-api-integration-reviewer", description="External API integration review", prompt="Review these changes: <files and context>") (if applicable)
-   - Agent(subagent_type="operability-reviewer", description="Operability review", prompt="Review these changes: <files and context>") (if applicable)
+   - Agent(subagent_type="code-clarity-reviewer", description="Code clarity review", prompt="Review these changes: <repo path, base ref, files and context>")
+   - Agent(subagent_type="security-privacy-reviewer", description="Security review", prompt="Review these changes for security issues: <repo path, base ref, files and context>")
+   - Agent(subagent_type="scope-drift-reviewer", description="Scope drift review", prompt="Original goal: <goal>. Review these changes for drift: <repo path, base ref, files and context>")
+   - Agent(subagent_type="code-best-practices-reviewer", description="Best practices review", prompt="Review these changes: <repo path, base ref, files and context>") (if applicable)
+   - Agent(subagent_type="comment-quality-reviewer", description="Comment quality review", prompt="Review these changes: <repo path, base ref, files and context>") (if applicable)
+   - Agent(subagent_type="performance-optimizer", description="Performance review", prompt="Review these changes: <repo path, base ref, files and context>") (if applicable)
+   - Agent(subagent_type="test-quality-enforcer", description="Test quality review", prompt="Review these changes: <repo path, base ref, files and context>") (if applicable)
+   - Agent(subagent_type="documentation-updater", description="Documentation review", prompt="Review these changes: <repo path, base ref, files and context>") (if applicable)
+   - Agent(subagent_type="dead-code-cleaner", description="Dead code review", prompt="Review these changes: <repo path, base ref, files and context>") (if applicable)
+   - Agent(subagent_type="llm-usage-security-reviewer", description="LLM security review", prompt="Review these changes: <repo path, base ref, files and context>") (if applicable)
+   - Agent(subagent_type="external-api-integration-reviewer", description="External API integration review", prompt="Review these changes: <repo path, base ref, files and context>") (if applicable)
+   - Agent(subagent_type="operability-reviewer", description="Operability review", prompt="Review these changes: <repo path, base ref, files and context>") (if applicable)
    ```
 
 4. **Collect and synthesize feedback**

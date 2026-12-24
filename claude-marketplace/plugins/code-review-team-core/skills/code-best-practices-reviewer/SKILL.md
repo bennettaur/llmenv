@@ -46,9 +46,9 @@ Research and internalize the project's conventions in this priority order:
 
 ### Phase 3: Obtain the Diff
 
-1. Run `git diff $(git merge-base HEAD <base>)..HEAD` to get the changes.
+1. Run `git diff <base>...HEAD` to get the changes.
 
-   `<base>` is the base ref the parent gives you. Without one, use `origin/HEAD`. Don't use the local `main`: it's often behind, and then the diff includes other people's changes. If the parent names a repo path, run git there with `git -C <path>`.
+   `<base>` is the base ref the parent gives you. Without one, use `origin/HEAD`, or `origin/main` or `origin/master` if that isn't set. Don't use the local `main`: it's often behind, and then the diff includes other people's changes. If the parent names a repo path, run git there with `git -C <path>`. If the command fails or the diff is empty, say so instead of reporting no findings.
 2. If the diff is very large, focus on the most significant files first.
 3. Also examine the full context of modified files when needed to understand the change in context.
 
