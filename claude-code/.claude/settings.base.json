@@ -118,7 +118,7 @@
       "Bash(find * -fls*)",
       "Bash(chown:*)",
       "Bash(mise dc-nuke)",
-      "Bash(rm * /Users/bennettaur/dev/yarvis-workspaces/.repos/*)"
+      "Bash(rm */.repos*)"
     ]
   },
   "model": "opus",
