@@ -24,7 +24,8 @@ llmenv/
 │       ├── skills/                        # Skills (each in own directory)
 │       │   ├── perform-review/SKILL.md
 │       │   ├── reading-jira-tickets/SKILL.md
-│       │   └── refactor-pr-mergeability/SKILL.md
+│       │   ├── refactor-pr-mergeability/SKILL.md
+│       │   └── work-log/SKILL.md
 │       └── agents/                        # Specialized agents
 │           ├── code-clarity-reviewer.md
 │           ├── code-reviewer.md
@@ -232,6 +233,7 @@ Skills are automatically loaded by Claude Code:
 - **perform-review**: Orchestrates parallel code review agents for comprehensive feedback
 - **reading-jira-tickets**: Read and search JIRA tickets from the command line
 - **refactor-pr-mergeability**: Refactors large branches into smaller, logical commits or PR stacks
+- **work-log**: Reads and updates the work log in Notion
 
 ## Available Agents
 
