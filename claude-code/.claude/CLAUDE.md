@@ -63,3 +63,6 @@ Every push is reviewed first. Committing, pushing the branch, and opening a draf
 - Use the `gh` CLI. PRs are always drafts unless I say otherwise.
 - Never skip commit hooks, including by committing through another tool. If a hook fails, fix the cause or tell me.
 - If a commit fails only because the signing agent is unavailable (for example, 1Password is locked), commit with `--no-gpg-sign` and push the commits unsigned. I'll sign them later.
+- For stacked PRs, use `gh stack` (the `github/gh-stack` extension) when the repo supports it. Create the stack with `gh stack init` or `gh stack submit`, or join PRs already open with `gh stack link <PR numbers>`. Merge with `gh stack merge`, which lands every PR up to the one you pick in one step and retargets the rest. That avoids retargeting each child and merging the base into it by hand. If the extension is missing or too old to have `merge`, run `gh extension upgrade stack`. If the repo requires signed commits, rebase the stack locally with `gh stack rebase` rather than with GitHub's server-side rebase, which may not sign.
+
+@RTK.md
