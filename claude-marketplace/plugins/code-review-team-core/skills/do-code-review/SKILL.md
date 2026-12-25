@@ -38,8 +38,11 @@ Based on the context, select relevant reviewers to launch:
 1. **Identify changed files**
    ```bash
    git status
-   git diff --name-only origin/main...HEAD
+   git fetch origin
+   gh pr view --json baseRefName -q .baseRefName   # the base branch, when a PR exists
+   git diff --name-only origin/<base branch>...HEAD
    ```
+   Without a PR, use the default branch, unless this branch is part of a stack. Then use the layer below it, which `gh stack view` or the conversation should show. If that layer isn't pushed, use its local branch name.
 
 2. **Determine reviewer set**
    Based on changed files:
@@ -56,23 +59,23 @@ Based on the context, select relevant reviewers to launch:
    Use a SINGLE message with multiple Agent tool calls to launch all selected reviewers simultaneously. Each Agent call should:
    - Set `subagent_type` to the reviewer's agent name (e.g., `"code-clarity-reviewer"`)
    - Provide a `description` summarizing the review task
-   - Include a `prompt` with the review context: changed files list, diff summary, and the original task goal (especially important for scope-drift-reviewer)
+   - Include a `prompt` with the review context: the repo path, the base ref (`origin/<base branch>`), the changed files list, and the original task goal (especially important for scope-drift-reviewer)
 
    Example structure:
    ```
    [Single message containing:]
-   - Agent(subagent_type="code-clarity-reviewer", description="Code clarity review", prompt="Review these changes: <files and context>")
-   - Agent(subagent_type="security-privacy-reviewer", description="Security review", prompt="Review these changes for security issues: <files and context>")
-   - Agent(subagent_type="scope-drift-reviewer", description="Scope drift review", prompt="Original goal: <goal>. Review these changes for drift: <files and context>")
-   - Agent(subagent_type="code-best-practices-reviewer", description="Best practices review", prompt="Review these changes: <files and context>") (if applicable)
-   - Agent(subagent_type="comment-quality-reviewer", description="Comment quality review", prompt="Review these changes: <files and context>") (if applicable)
-   - Agent(subagent_type="performance-optimizer", description="Performance review", prompt="Review these changes: <files and context>") (if applicable)
-   - Agent(subagent_type="test-quality-enforcer", description="Test quality review", prompt="Review these changes: <files and context>") (if applicable)
-   - Agent(subagent_type="documentation-updater", description="Documentation review", prompt="Review these changes: <files and context>") (if applicable)
-   - Agent(subagent_type="dead-code-cleaner", description="Dead code review", prompt="Review these changes: <files and context>") (if applicable)
-   - Agent(subagent_type="llm-usage-security-reviewer", description="LLM security review", prompt="Review these changes: <files and context>") (if applicable)
-   - Agent(subagent_type="external-api-integration-reviewer", description="External API integration review", prompt="Review these changes: <files and context>") (if applicable)
-   - Agent(subagent_type="operability-reviewer", description="Operability review", prompt="Review these changes: <files and context>") (if applicable)
+   - Agent(subagent_type="code-clarity-reviewer", description="Code clarity review", prompt="Review these changes: <repo path, base ref, files and context>")
+   - Agent(subagent_type="security-privacy-reviewer", description="Security review", prompt="Review these changes for security issues: <repo path, base ref, files and context>")
+   - Agent(subagent_type="scope-drift-reviewer", description="Scope drift review", prompt="Original goal: <goal>. Review these changes for drift: <repo path, base ref, files and context>")
+   - Agent(subagent_type="code-best-practices-reviewer", description="Best practices review", prompt="Review these changes: <repo path, base ref, files and context>") (if applicable)
+   - Agent(subagent_type="comment-quality-reviewer", description="Comment quality review", prompt="Review these changes: <repo path, base ref, files and context>") (if applicable)
+   - Agent(subagent_type="performance-optimizer", description="Performance review", prompt="Review these changes: <repo path, base ref, files and context>") (if applicable)
+   - Agent(subagent_type="test-quality-enforcer", description="Test quality review", prompt="Review these changes: <repo path, base ref, files and context>") (if applicable)
+   - Agent(subagent_type="documentation-updater", description="Documentation review", prompt="Review these changes: <repo path, base ref, files and context>") (if applicable)
+   - Agent(subagent_type="dead-code-cleaner", description="Dead code review", prompt="Review these changes: <repo path, base ref, files and context>") (if applicable)
+   - Agent(subagent_type="llm-usage-security-reviewer", description="LLM security review", prompt="Review these changes: <repo path, base ref, files and context>") (if applicable)
+   - Agent(subagent_type="external-api-integration-reviewer", description="External API integration review", prompt="Review these changes: <repo path, base ref, files and context>") (if applicable)
+   - Agent(subagent_type="operability-reviewer", description="Operability review", prompt="Review these changes: <repo path, base ref, files and context>") (if applicable)
    ```
 
 4. **Collect and synthesize feedback**
@@ -80,11 +83,13 @@ Based on the context, select relevant reviewers to launch:
    - Deduplicate findings — if multiple reviewers flag the same issue, merge into one entry and list all discovering reviewers
    - Assign each unique issue a global number (sequential across all severity groups)
    - Classify each issue into one of four severity levels (see output format below)
-   - Present the consolidated report using the **exact format** specified below
+   - Check each Blocking and High finding against the code before reporting it. Leave out the ones that are wrong, and list them under Dismissed with the reason
+   - Collect the reviewers' open questions. Answer the ones you can from the code or the conversation, and put the rest under Open questions
+   - Present the consolidated report in the format below
 
 5. **Consolidated Report Output Format**
 
-   Use this structure exactly. Omit any severity section that has zero issues.
+   Use this structure exactly. Omit any section that would be empty.
 
    ```
    # Code Review Summary
@@ -127,6 +132,14 @@ Based on the context, select relevant reviewers to launch:
    **#5 — <Short issue title>**
    <Description of the issue.>
    _Found by: <reviewer-name>_
+
+   ---
+
+   ## Open questions
+   - <Question only the user can answer> _(<reviewer-name>)_
+
+   ## Dismissed
+   - <Finding>: <why it's wrong>
    ```
 
    **Severity classification guide:**
@@ -190,7 +203,7 @@ When user says "Review my authentication implementation":
 
 ## Important Notes
 
-- **Parallel execution is mandatory** - Always use a single message with multiple Agent tool calls
+- **Launch in parallel** - Use a single message with multiple Agent tool calls, since the reviewers don't depend on each other
 - **Pass context via prompt** - Each subagent has its skill preloaded but needs the review context (files, diffs, original goal) from you
 - **Context matters** - Don't run irrelevant reviewers (e.g., test-quality-enforcer on README-only changes)
 - **Respect scope** - If user wants quick review, ask which aspects to focus on
